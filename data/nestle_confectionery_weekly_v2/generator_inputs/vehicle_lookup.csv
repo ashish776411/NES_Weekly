@@ -1,0 +1,13 @@
+vehicle_id,media_channel,vehicle,exposure_unit,buying_scope,is_synthetic
+national_tv,Television,National TV,GRP,National,True
+regional_tv,Television,Regional TV,GRP,Regional,True
+youtube,Digital video,YouTube,impressions,Regional,True
+hotstar_lineage,Digital video,Hotstar / JioHotstar,impressions,National,True
+meta,Paid social,Meta,impressions,Regional,True
+amazon,Retail media,Amazon,impressions,Regional,True
+flipkart,Retail media,Flipkart,impressions,Regional,True
+blinkit,Retail media,Blinkit,impressions,Regional,True
+zepto,Retail media,Zepto,impressions,Regional,True
+instamart,Retail media,Swiggy Instamart,impressions,Regional,True
+billboards,Outdoor,Billboards,estimated_impressions,Regional,True
+transit,Outdoor,Transit advertising,estimated_impressions,Regional,True

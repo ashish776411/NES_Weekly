@@ -1,0 +1,22 @@
+# Local Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local operating-system files
+.DS_Store
+
+# Archives are kept out of source control. Extract approved project data first.
+*.zip
+
+# Generated analytical, fit, simulation, and optimization outputs.
+# Add back specific reviewed examples later if desired.
+/analytical_outputs/
+/example_run/
+/example_simulation/
+/example_optimization/
+/hotstar_tv_june_july_10pct_2027/
+/meta_to_youtube_5pct_portfolio/
+/munch_youtube_h2_cut/
+/planning_inputs/
+/release_hashes.json

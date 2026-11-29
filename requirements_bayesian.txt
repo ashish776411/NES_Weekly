@@ -1,0 +1,4 @@
+-r requirements.txt
+pymc>=5.25,<6
+arviz>=0.21,<1
+h5netcdf>=1.3

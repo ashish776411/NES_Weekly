@@ -1,0 +1,109 @@
+table,column,dtype,description
+volume_nr,week,object,"Saturday week-ending date, YYYY-MM-DD; full Sunday-Saturday period."
+volume_nr,region,object,Proposed India planning region; lookup covers all states/UTs.
+volume_nr,brand,object,Selected hypothetical Nestle confectionery brand.
+volume_nr,volume_kg,float64,"Observed synthetic consumer sell-out target, in kg."
+volume_nr,net_revenue_inr,float64,"Target-related company-net-revenue-equivalent demand, INR; not MRP or booked shipment revenue."
+volume_nr,numeric_distribution,float64,"Outlet coverage fraction, 0-1."
+volume_nr,weighted_distribution,float64,"Category-sales-weighted outlet coverage fraction, 0-1."
+volume_nr,price_index_comp,float64,Comparable own price divided by competitor reference price.
+volume_nr,net_realization_inr_per_kg,float64,Synthetic company net realization per kg; net_revenue_inr / volume_kg.
+volume_nr,is_synthetic,bool,Always true; no actual company observations.
+media_investment,week,object,"Saturday week-ending date, YYYY-MM-DD; full Sunday-Saturday period."
+media_investment,region,object,Proposed India planning region; lookup covers all states/UTs.
+media_investment,brand,object,Selected hypothetical Nestle confectionery brand.
+media_investment,media_channel,object,"Media family, e.g. Paid social; not a sales channel."
+media_investment,vehicle_id,object,Stable vehicle identifier mapping to one media_channel.
+media_investment,vehicle,object,Readable platform/buying-package label; historical aliases use canonical names.
+media_investment,inr_spend,float64,"Delivered media cost in INR for the week, not cash paid that week."
+media_investment,is_synthetic,bool,Always true; no actual company observations.
+media_exposure,week,object,"Saturday week-ending date, YYYY-MM-DD; full Sunday-Saturday period."
+media_exposure,region,object,Proposed India planning region; lookup covers all states/UTs.
+media_exposure,brand,object,Selected hypothetical Nestle confectionery brand.
+media_exposure,vehicle_id,object,Stable vehicle identifier mapping to one media_channel.
+media_exposure,model_exposure,float64,GRPs for TV; impressions for online/outdoor. See exposure_unit.
+media_exposure,exposure_unit,object,Unit for model_exposure; unlike units are never added.
+media_exposure,grps,float64,Synthetic TV gross rating points; zero for non-TV.
+media_exposure,impressions,float64,Synthetic platform impressions or labelled offline estimate.
+media_exposure,impressions_estimated,bool,True for TV/outdoor derived estimates; all observations remain synthetic.
+media_exposure,impressions_method,object,Method/assumption used to produce the synthetic impression field.
+media_exposure,is_synthetic,bool,Always true; no actual company observations.
+media_delivery_details,week,object,"Saturday week-ending date, YYYY-MM-DD; full Sunday-Saturday period."
+media_delivery_details,region,object,Proposed India planning region; lookup covers all states/UTs.
+media_delivery_details,brand,object,Selected hypothetical Nestle confectionery brand.
+media_delivery_details,vehicle_id,object,Stable vehicle identifier mapping to one media_channel.
+media_delivery_details,buying_scope,object,National or Regional buying scope; committed national components can exist in mixed vehicles.
+media_delivery_details,committed_spend_inr,float64,"Delivered cost from booked packages, INR."
+media_delivery_details,national_allocated_committed_spend_inr,float64,Subset of booked cost allocated from national packages.
+media_delivery_details,discretionary_spend_inr,float64,"Eligible flexible delivered media cost, INR."
+media_delivery_details,contract_ids,object,Pipe-separated synthetic contracts contributing delivery in this week.
+media_delivery_details,is_synthetic,bool,Always true; no actual company observations.
+holidays,week,object,"Saturday week-ending date, YYYY-MM-DD; full Sunday-Saturday period."
+holidays,new_year,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+holidays,republic_day,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+holidays,valentines_day,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+holidays,womens_day,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+holidays,independence_day,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+holidays,gandhi_jayanti,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+holidays,christmas,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+holidays,holi,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+holidays,dussehra,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+holidays,diwali,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+holidays,diwali_pre_1wk,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+holidays,diwali_pre_2wk,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+holidays,diwali_post_1wk,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+macro,week,object,"Saturday week-ending date, YYYY-MM-DD; full Sunday-Saturday period."
+macro,country,object,"India; national macro is one shared covariate, not independent regional measurements."
+macro,consumer_income_index,float64,Synthetic consumer income level index.
+macro,cpi_index,float64,Synthetic consumer-price index level.
+macro,inflation,float64,Synthetic year-on-year inflation rate in percentage points.
+macro,unemployment_rate,float64,Synthetic unemployment rate in percentage points.
+macro,source_months,object,Monthly reference periods contributing calendar days to this week.
+macro,mapping_method,object,Explicit mapping from monthly source levels to the weekly historical covariate.
+macro,is_synthetic,bool,Always true; no actual company observations.
+weather,week,object,"Saturday week-ending date, YYYY-MM-DD; full Sunday-Saturday period."
+weather,region,object,Proposed India planning region; lookup covers all states/UTs.
+weather,temperature_c,float64,"Weekly mean synthetic regional temperature, Celsius."
+weather,rainfall_mm,float64,"Weekly total synthetic regional rainfall, millimetres."
+weather,is_synthetic,bool,Always true; no actual company observations.
+assembled_weekly,week,object,"Saturday week-ending date, YYYY-MM-DD; full Sunday-Saturday period."
+assembled_weekly,region,object,Proposed India planning region; lookup covers all states/UTs.
+assembled_weekly,brand,object,Selected hypothetical Nestle confectionery brand.
+assembled_weekly,volume_kg,float64,"Observed synthetic consumer sell-out target, in kg."
+assembled_weekly,net_revenue_inr,float64,"Target-related company-net-revenue-equivalent demand, INR; not MRP or booked shipment revenue."
+assembled_weekly,numeric_distribution,float64,"Outlet coverage fraction, 0-1."
+assembled_weekly,weighted_distribution,float64,"Category-sales-weighted outlet coverage fraction, 0-1."
+assembled_weekly,price_index_comp,float64,Comparable own price divided by competitor reference price.
+assembled_weekly,net_realization_inr_per_kg,float64,Synthetic company net realization per kg; net_revenue_inr / volume_kg.
+assembled_weekly,is_synthetic,bool,Always true; no actual company observations.
+assembled_weekly,new_year,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,republic_day,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,valentines_day,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,womens_day,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,independence_day,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,gandhi_jayanti,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,christmas,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,holi,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,dussehra,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,diwali,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,diwali_pre_1wk,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,diwali_pre_2wk,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,diwali_post_1wk,int64,Binary weekly calendar/shopping-window flag; see holiday_dates.csv and README.
+assembled_weekly,consumer_income_index,float64,Synthetic consumer income level index.
+assembled_weekly,cpi_index,float64,Synthetic consumer-price index level.
+assembled_weekly,inflation,float64,Synthetic year-on-year inflation rate in percentage points.
+assembled_weekly,unemployment_rate,float64,Synthetic unemployment rate in percentage points.
+assembled_weekly,temperature_c,float64,"Weekly mean synthetic regional temperature, Celsius."
+assembled_weekly,rainfall_mm,float64,"Weekly total synthetic regional rainfall, millimetres."
+assembled_weekly,inr_spend__amazon,float64,Delivered cost in INR for amazon.
+assembled_weekly,inr_spend__billboards,float64,Delivered cost in INR for billboards.
+assembled_weekly,inr_spend__blinkit,float64,Delivered cost in INR for blinkit.
+assembled_weekly,inr_spend__flipkart,float64,Delivered cost in INR for flipkart.
+assembled_weekly,inr_spend__hotstar_lineage,float64,Delivered cost in INR for hotstar_lineage.
+assembled_weekly,inr_spend__instamart,float64,Delivered cost in INR for instamart.
+assembled_weekly,inr_spend__meta,float64,Delivered cost in INR for meta.
+assembled_weekly,inr_spend__national_tv,float64,Delivered cost in INR for national_tv.
+assembled_weekly,inr_spend__regional_tv,float64,Delivered cost in INR for regional_tv.
+assembled_weekly,inr_spend__transit,float64,Delivered cost in INR for transit.
+assembled_weekly,inr_spend__youtube,float64,Delivered cost in INR for youtube.
+assembled_weekly,inr_spend__zepto,float64,Delivered cost in INR for zepto.

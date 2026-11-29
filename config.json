@@ -1,0 +1,17 @@
+{
+  "validation_weeks": 26,
+  "test_weeks": 26,
+  "spend_unit_inr": 100000.0,
+  "volume_unit_kg": 1000.0,
+  "features": [
+    "price_index_comp", "numeric_distribution", "weighted_distribution",
+    "temperature_c", "rainfall_mm", "consumer_income_index", "inflation",
+    "unemployment_rate", "new_year", "republic_day", "valentines_day",
+    "womens_day", "independence_day", "gandhi_jayanti", "christmas", "holi",
+    "dussehra", "diwali", "diwali_pre_1wk", "diwali_pre_2wk", "diwali_post_1wk"
+  ],
+  "fourier_order": 2,
+  "regional_pooling_sd": 0.4,
+  "gamma_prior_sd": 0.15,
+  "seed": 20261128
+}

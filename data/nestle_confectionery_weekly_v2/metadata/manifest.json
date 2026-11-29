@@ -1,0 +1,81 @@
+{
+  "all_business_values_synthetic": true,
+  "seed": 20261128,
+  "week_definition": "Sunday through Saturday, labelled by Saturday",
+  "first_week": "2022-01-01",
+  "first_week_start": "2021-12-26",
+  "last_week": "2026-10-31",
+  "week_count": 253,
+  "halo_and_cannibalization": false,
+  "row_counts": {
+    "volume_nr": 3036,
+    "media_investment": 36432,
+    "media_exposure": 36432,
+    "media_delivery_details": 36432,
+    "holidays": 253,
+    "macro": 253,
+    "weather": 1012,
+    "assembled_weekly": 3036,
+    "media_warmup": 3744,
+    "media_exposure_warmup": 3744
+  },
+  "brands": [
+    "KitKat",
+    "Munch",
+    "Milkybar"
+  ],
+  "regions": [
+    "North",
+    "South",
+    "East",
+    "West"
+  ],
+  "media_channels": [
+    "Television",
+    "Digital video",
+    "Paid social",
+    "Retail media",
+    "Outdoor"
+  ],
+  "vehicle_count": 12,
+  "context_alpha_by_channel": {
+    "Television": 1.15,
+    "Digital video": 1.35,
+    "Paid social": 1.6,
+    "Retail media": 1.25,
+    "Outdoor": 1.1
+  },
+  "investment_definition": "Unweighted delivered media spend in nominal INR; inr_spend is the only investment measure.",
+  "monthly_to_weekly_spend_method": "Constant daily rate within each source month, summed into full Sunday-Saturday weeks.",
+  "processing_stage": "Weekly synthetic source tables and an untransformed join only; feature engineering and model fitting are pending.",
+  "optimization": "Annual mix allocation; preserve supplied weekly profiles; lock booked commitments.",
+  "checks": {
+    "253_saturday_week_labels": true,
+    "first_full_week_starts_2021_12_26": true,
+    "3036_unique_volume_rows": true,
+    "36432_unique_media_rows": true,
+    "investment_contains_only_spend_measure": true,
+    "assembled_spend_matches_long_table": true,
+    "253_holiday_rows": true,
+    "holidays_binary": true,
+    "1012_regional_weather_rows": true,
+    "253_national_macro_rows": true,
+    "volume_not_repeated_across_media": true,
+    "net_revenue_matches_volume_x_net_price": true,
+    "positive_volume_context_prices": true,
+    "distribution_bounded": true,
+    "monthly_media_seed_totals_preserved": true,
+    "spend_split_reconciles": true,
+    "nonnegative_media": true,
+    "weekly_contracts_reconcile_to_full_deals": true,
+    "weekly_delivered_commitments_match_media": true,
+    "cash_totals_reconcile_to_deals": true,
+    "truth_reconstructs_weekly_volume": true,
+    "no_halo_or_cannibalization_in_generator": true,
+    "no_truth_predictors_in_assembled_table": true,
+    "assembled_table_has_no_missing_values": true,
+    "weekly_warmup_26_periods": true,
+    "retained_spend_matches_monthly_audit": true
+  },
+  "note": "Dataset and simulator only. Bayesian model and optimizer are not fitted/implemented."
+}

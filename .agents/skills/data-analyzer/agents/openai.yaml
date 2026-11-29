@@ -1,0 +1,4 @@
+interface:
+  display_name: "data-analyzer"
+  short_description: "Build validated analytical datasets from completed runs"
+  default_prompt: "Use $data-analyzer to prepare a documented, validated analytical dataset from the selected completed run."

@@ -1,0 +1,1 @@
+The example candidate transfers INR 137258.95 on the model week ending 5 June 2027 from KitKat / East / Meta to Munch / South / YouTube. All other spends, the annual budget and KitKat Billboards are preserved. It demonstrates simulation input; it is not a recommendation.

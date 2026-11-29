@@ -1,0 +1,4 @@
+interface:
+  display_name: "Budget Planning Assistant"
+  short_description: "Evaluate media plans under project rules"
+  default_prompt: "Use $budget-planning-assistant to evaluate a spend plan or budget optimization request."
