@@ -1,7 +1,14 @@
-# Executed synthetic planning example
+# Earlier synthetic planning example
+
+This summarizes an earlier local run. The generated result folders and
+`planning_inputs/2027` bundle used to produce it are not included in the current
+public GitHub snapshot, so the commands are not reproducible from a fresh clone
+until those inputs are supplied.
 
 Both commands used the supplied MAP fit and raw synthetic planning inputs;
-there was no new model training. Reproduce from the package root:
+there was no new model training. These are the original commands from the
+authoring workspace; they require the planning bundle that is not in the public
+snapshot:
 
 ```bash
 python run_pipeline.py simulate --plan examples/scenario_plan.csv --out example_simulation

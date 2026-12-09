@@ -1,9 +1,12 @@
 # Simulation and optimization
 
-Run all commands inside the extracted `media_roi_pipeline` folder. The default
-inputs are bundled in `planning_inputs/2027`, so no separate download or model
-training is required. Core dependencies are NumPy, pandas, SciPy and matplotlib.
-The optional Bayesian dependencies are not required for planning.
+Run commands from the repository root. The planning code expects inputs in
+`planning_inputs/2027`. That bundle, saved model runs and generated example
+outputs are not included in the current public GitHub snapshot, so the planning
+commands below require those inputs to be supplied separately. No model training
+is needed when a compatible saved fit is available. Core dependencies are
+NumPy, pandas, SciPy and matplotlib; optional Bayesian dependencies are not
+required for planning.
 
 ## Commands
 
@@ -230,12 +233,13 @@ added if that extrapolation is unacceptable. A controlled spend-response curve
 is concave under this equation. Raw weekly spend-versus-impact points need not
 sit on one curve because carryover, nonmedia and NR/kg can vary by week.
 
-## Included executed examples
+## Earlier executed examples
 
-`example_run/` contains the original historical MAP fit. `example_simulation/`
-scores `examples/scenario_plan.csv`, which moves a small amount between two
-flexible regional levers while keeping the annual total and locks.
-`example_optimization/` contains the optimized synthetic plan and its checks.
-See `PLANNING_EXAMPLE_RESULTS.md` for results and numerical tolerances. The
-source data, future plan and NR assumptions are synthetic; predicted uplift is
-not evidence that this return will occur in a real business.
+The original authoring workspace had an historical MAP fit in `example_run/`, a
+simulation in `example_simulation/`, and an optimized plan in
+`example_optimization/`. Those generated folders and the 2027 planning inputs
+used for the runs are not included in the current public repository. The
+summaries in `PLANNING_EXAMPLE_RESULTS.md` are retained as synthetic examples,
+but cannot be reproduced from a fresh clone until the planning bundle is
+supplied. The source data, future plan and NR assumptions are synthetic;
+predicted uplift is not evidence that this return will occur in a real business.

@@ -1,4 +1,8 @@
-# Executed example run
+# Historical synthetic example run
+
+This document summarizes an earlier local run. Its generated `example_run/`
+folder is not included in the current public GitHub snapshot. The historical
+pipeline can be rerun using the extracted synthetic data described in README.md.
 
 This is a fitted MAP point estimate using the unchanged synthetic weekly v2 data.
 No posterior samples or uncertainty intervals were produced in this run.

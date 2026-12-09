@@ -1,20 +1,29 @@
-# Media ROI: modelling, simulation and optimization
+# NES_Weekly: media modelling, simulation and optimization
 
-This single package includes the original modelling pipeline, the unchanged
-synthetic v2 source ZIP, the fitted example model, the synthetic 2027 business
-plan and a new `planning/` module for simulations and budget optimization.
-Start with the supplied fit; fitting again is optional.
+This repository contains the weekly media mix modelling pipeline, the extracted
+synthetic v2 dataset, the `planning/` source module, two Codex skills and a
+project overview deck. The public snapshot does not include the 2027 planning
+input bundle, saved model runs or generated simulation/optimization outputs.
+
+The historical modelling pipeline can be run with the included dataset. The
+simulation, optimization and planning-assistant commands require the separate
+`planning_inputs/2027` bundle, which is not currently part of the public
+repository. The example result documents describe synthetic runs whose output
+folders are also not published here.
 
 ## Run a simulation or optimization
 
-Extract the ZIP and open a terminal inside its `media_roi_pipeline` folder.
-Use Python 3.10+ (tested with Python 3.12):
+From the repository root, use Python 3.10 or newer (tested with Python 3.12).
+After obtaining the planning input bundle, install dependencies and run:
 
 ```bash
 python -m pip install -r requirements.txt
 python run_pipeline.py simulate --out simulation_results
 python run_pipeline.py optimize --out optimization_results
 ```
+
+These planning commands will not run from a fresh public clone until
+`planning_inputs/2027` is supplied.
 
 Simulation scores the business plan or an edited candidate. Optimization
 redistributes the same annual spend to maximize predicted incremental net
@@ -23,7 +32,8 @@ zero-spend rows. National TV and Hotstar are purchased once and delivered to
 regions through the buying map. Nonmedia assumptions, NR/kg and model parameters
 stay fixed during a given optimization.
 
-For an example edited plan and the supplied Excel review workbook:
+For an example edited plan and the Excel review workbook (both planning
+commands require `planning_inputs/2027`):
 
 ```bash
 python run_pipeline.py simulate --plan examples/scenario_plan.csv --out scenario_results
@@ -38,8 +48,9 @@ using a different converged MAP fit, add `--model-run new_fit`.
 
 See [PLANNING.md](PLANNING.md) for input contracts, constraints, financial
 definitions, solver diagnostics and instructions for changing business rules.
-`example_simulation/` and `example_optimization/` contain executed examples.
-All plans and financial results supplied here are synthetic demonstrations.
+`PLANNING_EXAMPLE_RESULTS.md` summarizes earlier synthetic examples. The
+generated `example_simulation/` and `example_optimization/` folders are not in
+the public repository.
 
 ## Budget Planning Assistant (offline prototype)
 
@@ -51,6 +62,9 @@ Start it with:
 ```bash
 python run_pipeline.py assistant
 ```
+
+The assistant also needs `planning_inputs/2027`, so it cannot run from a fresh
+public clone until that bundle is supplied.
 
 Example added-budget request:
 
@@ -72,21 +86,24 @@ region- or time-limited scenarios are not yet supported.
 
 ## Historical modelling pipeline
 
-This package reads the **unchanged synthetic v2 ZIP** or its extracted folder.
+This package reads a synthetic v2 ZIP or its extracted folder. The public
+repository includes the extracted dataset at
+`data/nestle_confectionery_weekly_v2/`; the ZIP archive is not published.
 It validates and preprocesses observed data, fits the agreed equation, exports
 signed feature impacts, and plots controlled concave response curves alongside
 historical scatter. No impressions, GRPs, simulator inputs or ground-truth files
 are used as predictors, priors or fitting targets.
 
-The included `example_run/` is an actual fitted **MAP point-estimate** run on the
-previously supplied v2 data. It is not a full Bayesian posterior run. The optional
-PyMC sampler is included, but could not be executed in the authoring environment
-because PyMC was unavailable and its package installation did not succeed.
+The original authoring workspace has an actual fitted **MAP point-estimate**
+run, but `example_run/` is not published in this repository. It is not a full
+Bayesian posterior run. The optional PyMC sampler is included in the source, but
+could not be executed in the authoring environment because PyMC was unavailable
+and its package installation did not succeed.
 
 ## Quick start
 
-Use Python 3.10 or newer (tested here with Python 3.12). Extract this code ZIP,
-open a terminal inside `media_roi_pipeline`, and run:
+Use Python 3.10 or newer (tested here with Python 3.12). From the repository
+root, create an environment and install the dependencies:
 
 ```bash
 python -m venv .venv
@@ -97,11 +114,10 @@ Activate the environment (`source .venv/bin/activate` on macOS/Linux,
 
 ```bash
 python -m pip install -r requirements.txt
-python run_pipeline.py run --data data/nestle_confectionery_weekly_v2.zip --out results
+python run_pipeline.py run --data data/nestle_confectionery_weekly_v2 --out results
 ```
 
-Any filename such as `v2.zip` is accepted. An extracted dataset folder is also
-accepted. The ZIP is read directly; it is not extracted into the source folder.
+The pipeline accepts either a ZIP archive or an extracted dataset folder.
 Default example plot: KitKat / North / Paid social / Meta.
 
 To plot a different selection after fitting:
@@ -285,7 +301,7 @@ model/causal validation is still needed.
 
 The optional sampler was syntax-checked, but not run here due to unavailable
 dependencies. The NumPy/SciPy MAP path, preprocessing, attribution and plotting
-were executed against the supplied v2 archive and exercised by automated tests.
+were executed against the synthetic v2 data and exercised by automated tests.
 
 ## Files and outputs
 
